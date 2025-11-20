@@ -1,110 +1,147 @@
+<!-- 🔷 MODAL DE CATÁLOGO OME (AZUL LIMPIO #05BEE9) -->
 <div class="modal fade" id="modal{{ $id }}" tabindex="-1" aria-labelledby="modal{{ $id }}Label" aria-hidden="true">
-  <div class="modal-dialog modal-fullscreen modal-dialog-centered">
-    <div class="modal-content border-0 shadow-lg rounded-4">
-
-      <!-- 🔹 ENCABEZADO -->
-      <div class="modal-header position-relative" style="background-color:#f9fbfd; border-bottom:2px solid #05BEE9;">
-        <div class="w-100 text-center">
-          <h5 class="modal-title fw-bold" id="modal{{ $id }}Label" style="color:#073673; font-size:1.4rem;">
-            <i class="fa-solid fa-box-open me-2"></i>{{ $titulo }}
-          </h5>
-        </div>
-        <button type="button" class="btn-close position-absolute end-0 me-3" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content modal-ome">
+      <div class="modal-header text-center justify-content-center">
+        <h5 class="modal-title fw-bold" id="modal{{ $id }}Label">
+          <i class="fa-solid fa-box-open me-2" style="color:#05BEE9"></i> {{ $titulo }}
+        </h5>
       </div>
 
-      <!-- 🔹 CUERPO DEL MODAL -->
-      <div class="modal-body" style="background-color:#ffffff;">
-        <h5 class="text-center fw-bold mb-4" style="color:#073673;">Detalles del Catálogo</h5>
+      <div class="modal-body">
+        @if($cajas->isEmpty())
+          <div class="alert alert-info text-center m-0">
+            <i class="fa-solid fa-circle-info me-1"></i> No hay cajas registradas en este catálogo.
+          </div>
+        @else
+          <div class="table-responsive">
+            <table class="table align-middle text-center">
+              <thead class="table-header-ome">
+                <tr>
+                  <th>#</th>
+                  <th>Descripción</th>
+                  <th>Lote</th>
+                  <th>Caducidad</th>
+                  <th>Cantidad</th>
+                  <th>Destino</th>
+                </tr>
+              </thead>
+              <tbody>
+                @foreach($cajas as $index => $caja)
+                  <tr>
+                    <td>{{ $index + 1 }}</td>
+                    <td>{{ $caja->descripcion }}</td>
+                    <td>{{ $caja->lote }}</td>
+                    <td>{{ $caja->caducidad }}</td>
+                    <td>{{ $caja->cantidad }}</td>
+                    <td>{{ $caja->destino }}</td>
+                  </tr>
+                @endforeach
+              </tbody>
+            </table>
+          </div>
+        @endif
+      </div>
 
-        <div class="table-responsive" style="max-height:75vh; overflow:auto; padding:10px;">
-          <table class="table table-hover align-middle text-center table-bordered shadow-sm">
-            <thead style="background:linear-gradient(90deg, #eaf6fb, #d9ecf8); color:#073673; font-weight:700;">
-              <tr>
-                <th>ID</th>
-                <th>Código de Barras</th>
-                <th>Descripción</th>
-                <th>Lote</th>
-                <th>Caducidad</th>
-                <th>Cantidad</th>
-                <th>Catálogo</th>
-                <th>Estado</th>
-                <th>Fecha Entrada</th>
-                <th>Hora Entrada</th>
-                <th>Fecha Salida</th>
-                <th>Hora Salida</th>
-                <th>Creado</th>
-                <th>Actualizado</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              @forelse ($cajas as $caja)
-              <tr>
-                <td class="fw-semibold text-primary">#{{ $caja->id }}</td>
-                <td>{{ $caja->codigo_barras ?? '—' }}</td>
-                <td>{{ $caja->descripcion ?? '—' }}</td>
-                <td>{{ $caja->lote ?? '—' }}</td>
-                <td>{{ $caja->caducidad ?? '—' }}</td>
-                <td class="fw-bold">{{ $caja->cantidad }}</td>
-                <td>{{ ucfirst($caja->catalogo) }}</td>
-                <td>
-                  <span class="badge {{ $caja->estado === 'en_almacen' ? 'bg-success' : 'bg-secondary' }}">
-                    {{ ucfirst($caja->estado) }}
-                  </span>
-                </td>
-                <td>{{ $caja->fecha_entrada ?? '—' }}</td>
-                <td>{{ $caja->hora_entrada ?? '—' }}</td>
-                <td>{{ $caja->fecha_salida ?? '—' }}</td>
-                <td>{{ $caja->hora_salida ?? '—' }}</td>
-                <td>{{ \Carbon\Carbon::parse($caja->created_at)->format('d/m/Y H:i') }}</td>
-                <td>{{ \Carbon\Carbon::parse($caja->updated_at)->format('d/m/Y H:i') }}</td>
-              </tr>
-              @empty
-              <tr>
-                <td colspan="14" class="text-muted fst-italic py-4">No hay registros disponibles en este catálogo.</td>
-              </tr>
-              @endforelse
-            </tbody>
-          </table>
-        </div>
-
-        <!-- 🔹 PAGINACIÓN -->
-        <div class="d-flex justify-content-center mt-3">
-          {{ $cajas->links('pagination::bootstrap-5') }}
-        </div>
+      <div class="modal-footer d-flex justify-content-center">
+        <button type="button" class="btn btn-ome-close px-4" data-bs-dismiss="modal">
+          <i class="fa-solid fa-circle-xmark me-1"></i> Cerrar
+        </button>
       </div>
     </div>
   </div>
 </div>
 
 <style>
-  .table thead th {
-    text-align: center;
-    vertical-align: middle;
-    font-size: 0.95rem;
+  /* 🎨 MODAL ESTILO OME */
+  .modal-ome {
+    border-radius: 16px;
+    border: 2px solid #05BEE9;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    overflow: hidden;
+    transition: var(--trans);
   }
-  .table tbody td {
-    vertical-align: middle;
-    font-size: 0.9rem;
-    color: #0a1a33;
+
+  .modal-ome .modal-header {
+    background: #ffffff;
+    border-bottom: 3px solid #05BEE9;
+    color: var(--secundario);
   }
-  .table-hover tbody tr:hover {
-    background-color: #f4fbff;
-    transition: 0.3s;
+
+  .modal-ome .modal-title {
+    font-weight: 800;
+    color: var(--secundario);
   }
-  .modal-content {
-    border-radius: 14px;
-    background-color: #fff;
+
+  .modal-ome .modal-body {
+    background: #ffffff;
+    color: var(--secundario);
   }
-  .modal-header {
-    border-top-left-radius: 14px;
-    border-top-right-radius: 14px;
+
+  .table-header-ome {
+    background-color: #05BEE9;
+    color: #fff;
   }
-  .btn-close {
-    filter: invert(30%);
-    opacity: 0.8;
+
+  .modal-ome .modal-footer {
+    background: rgba(5,190,233,0.08);
+    border-top: none;
   }
-  .btn-close:hover {
-    opacity: 1;
+
+  .modal-lg { max-width: 80%; }
+
+  /* 🔘 BOTÓN CERRAR */
+  .btn-ome-close {
+    background: #05BEE9;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 10px;
+    border: none;
+    padding: 10px 24px;
+    transition: var(--trans);
+    box-shadow: 0 4px 10px rgba(5,190,233,0.3);
+  }
+
+  .btn-ome-close:hover {
+    background: #04a5cc;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(5,190,233,0.35);
+  }
+
+  /* 🌙 MODO OSCURO */
+  body.dark .modal-content.modal-ome {
+    background: #0b1a3a;
+    color: #eaf3ff;
+    border: 1px solid rgba(5,190,233,0.5);
+  }
+
+  body.dark .modal-ome .modal-header {
+    background: #0b1a3a;
+    border-bottom: 2px solid #05BEE9;
+  }
+
+  body.dark .modal-ome .modal-title {
+    color: #fff;
+  }
+
+  body.dark .table {
+    color: #fff;
+  }
+
+  body.dark .table-header-ome {
+    background-color: rgba(5,190,233,0.3);
+  }
+
+  body.dark .btn-ome-close {
+    background: #05BEE9;
+    color: #fff;
+  }
+
+  body.dark .btn-ome-close:hover {
+    background: #04a5cc;
+  }
+
+  @media (max-width: 768px) {
+    .modal-lg { max-width: 95%; }
   }
 </style>

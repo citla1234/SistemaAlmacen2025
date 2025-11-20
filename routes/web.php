@@ -7,39 +7,39 @@ use App\Http\Controllers\SalidaController;
 use App\Http\Controllers\CatalogoController;
 use App\Http\Controllers\KardexController;
 use App\Http\Controllers\CodigoBarraController;
-use App\Http\Controllers\DashboardController; // ✅ agregado
+use App\Http\Controllers\DashboardController;
 
 /*
 |--------------------------------------------------------------------------
-| 🔓 RUTAS PÚBLICAS
+|  RUTAS PÚBLICAS
 |--------------------------------------------------------------------------
 */
 Route::get('/', function () {
     return redirect()->route('login');
 });
 
-// 🔐 Login y Logout
+//  Login y Logout
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 /*
 |--------------------------------------------------------------------------
-| 🔒 RUTAS PROTEGIDAS (solo usuarios autenticados)
+|  RUTAS PROTEGIDAS (solo usuarios autenticados)
 |--------------------------------------------------------------------------
 */
 Route::middleware('auth')->group(function () {
 
     /*
     |--------------------------------------------------------------------------
-    | 🏠 DASHBOARD PRINCIPAL (datos dinámicos)
+    |  Inicio PRINCIPAL
     |--------------------------------------------------------------------------
     */
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     /*
     |--------------------------------------------------------------------------
-    | 📦 MÓDULO DE ENTRADAS
+    |  MÓDULO DE ENTRADAS
     |--------------------------------------------------------------------------
     */
     Route::prefix('entradas')->name('entradas.')->group(function () {
@@ -51,7 +51,7 @@ Route::middleware('auth')->group(function () {
 
     /*
     |--------------------------------------------------------------------------
-    | 🚚 MÓDULO DE SALIDAS
+    |  MÓDULO DE SALIDAS
     |--------------------------------------------------------------------------
     */
     Route::prefix('salidas')->name('salidas.')->group(function () {
@@ -60,7 +60,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/registrar', [SalidaController::class, 'registrarSalida'])->name('registrar');
         Route::delete('/{salida}', [SalidaController::class, 'destroy'])->name('destroy');
 
-        // 🧪 Ruta de prueba (opcional)
+        // 🧪 Ruta de prueba
         Route::get('/test', function () {
             return response()->json(['success' => true, 'message' => '✅ Servidor responde correctamente']);
         })->name('test');
@@ -68,7 +68,7 @@ Route::middleware('auth')->group(function () {
 
     /*
     |--------------------------------------------------------------------------
-    | 🧾 GENERADOR DE CÓDIGOS DE BARRAS (OME)
+    |  GENERADOR DE CÓDIGOS DE BARRAS (OME)
     |--------------------------------------------------------------------------
     */
     Route::prefix('generador')->name('generador.')->group(function () {
@@ -98,4 +98,6 @@ Route::middleware('auth')->group(function () {
     |--------------------------------------------------------------------------
     */
     Route::get('/kardex', [KardexController::class, 'index'])->name('kardex.index');
-});
+    Route::get('/kardex/descargar', [KardexController::class, 'descargar'])->name('kardex.descargar');
+    Route::get('/kardex/exportar-general', [KardexController::class, 'exportarGeneral'])->name('kardex.exportarGeneral');
+});  

@@ -3,56 +3,55 @@
 <head>
   <meta charset="UTF-8">
   <title>Iniciar Sesión - OME</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- Bootstrap y FontAwesome -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
   <style>
-    /* === FONDO GENERAL === */
+    :root {
+      --primario: #05BEE9;
+      --secundario: #073673;
+      --oscuro-bg: linear-gradient(135deg, #041021, #0b1a3a);
+      --texto-blanco: #eaf3ff;
+      --trans: all 0.35s ease;
+    }
+
+    canvas#particles {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+      background: linear-gradient(135deg, #f4f9ff, #d7ecf9);
+      transition: var(--trans);
+    }
+    body.dark canvas#particles { background: var(--oscuro-bg); }
+
     body {
-      background: linear-gradient(135deg, #eaf6fb, #dbeef7, #f8fcff);
       font-family: 'Segoe UI', sans-serif;
+      color: var(--secundario);
+      transition: var(--trans);
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
       overflow: hidden;
-    }
-
-    /* Burbujas animadas de fondo */
-    body::before, body::after {
-      content: '';
-      position: absolute;
-      border-radius: 50%;
-      background: radial-gradient(circle at center, rgba(5,190,233,0.15), transparent 70%);
-      animation: float 10s infinite ease-in-out alternate;
-      z-index: 0;
-    }
-
-    body::before { width: 300px; height: 300px; top: -80px; right: -60px; }
-    body::after { width: 400px; height: 400px; bottom: -100px; left: -80px; animation-delay: 2s; }
-
-    @keyframes float {
-      0% { transform: translateY(0); opacity: 0.7; }
-      100% { transform: translateY(25px); opacity: 1; }
     }
 
     /* === TARJETA LOGIN === */
     .login-container {
-      position: relative;
-      z-index: 1;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(10px);
       border-radius: 18px;
-      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
       padding: 45px 50px;
       width: 100%;
       max-width: 420px;
       text-align: center;
-      transition: all 0.3s ease;
       animation: fadeIn 0.8s ease;
+      z-index: 1;
     }
 
     @keyframes fadeIn {
@@ -65,47 +64,33 @@
       margin-bottom: 15px;
       transition: transform 0.3s ease;
     }
-
-    .login-logo:hover {
-      transform: scale(1.05);
-    }
+    .login-logo:hover { transform: scale(1.05); }
 
     .login-title {
       font-weight: 800;
-      color: #073673;
+      color: var(--secundario);
       font-size: 1.7rem;
       margin-bottom: 25px;
-      letter-spacing: 0.5px;
     }
 
     /* === INPUTS === */
-    .input-group {
-      position: relative;
-      margin-bottom: 20px;
-    }
-
-    .input-icon {
-      position: absolute;
-      left: 15px;
-      top: 12px;
-      color: #05BEE9;
-    }
+    .input-group { position: relative; margin-bottom: 20px; }
+    .input-icon { position: absolute; left: 15px; top: 12px; color: var(--primario); }
 
     .form-control {
       border-radius: 12px;
       border: 1.5px solid #cde3f1;
       padding: 12px 15px 12px 40px;
       font-size: 1rem;
-      transition: all 0.3s;
+      transition: var(--trans);
     }
 
     .form-control:focus {
-      border-color: #05BEE9;
-      box-shadow: 0 0 10px rgba(5,190,233,0.2);
+      border-color: var(--primario);
+      box-shadow: 0 0 10px rgba(5,190,233,0.25);
       outline: none;
     }
 
-    /* Ícono ver contraseña */
     .toggle-password {
       position: absolute;
       right: 15px;
@@ -114,10 +99,7 @@
       cursor: pointer;
       transition: color 0.3s;
     }
-
-    .toggle-password:hover {
-      color: #05BEE9;
-    }
+    .toggle-password:hover { color: var(--primario); }
 
     /* === BOTÓN LOGIN === */
     .btn-login {
@@ -132,7 +114,6 @@
       transition: all 0.3s ease;
       box-shadow: 0 5px 15px rgba(5,190,233,0.25);
     }
-
     .btn-login:hover {
       background: linear-gradient(90deg, #0598c9, #05BEE9);
       transform: translateY(-2px);
@@ -144,18 +125,13 @@
       font-size: 0.9rem;
       color: #6c757d;
     }
-
     .login-footer a {
-      color: #05BEE9;
+      color: var(--primario);
       text-decoration: none;
       font-weight: 600;
     }
+    .login-footer a:hover { text-decoration: underline; }
 
-    .login-footer a:hover {
-      text-decoration: underline;
-    }
-
-    /* === ERRORES === */
     .text-danger {
       font-size: 0.85rem;
       text-align: left;
@@ -164,30 +140,35 @@
       color: #d9534f;
     }
 
-    /* === RESPONSIVE === */
-    @media (max-width: 480px) {
-      .login-container {
-        padding: 35px 25px;
-      }
-      .login-title {
-        font-size: 1.4rem;
-      }
+    /* === DARK MODE === */
+    body.dark .login-container {
+      background: rgba(15, 26, 49, 0.9);
+      border: 1px solid rgba(5,190,233,0.3);
+      color: var(--texto-blanco);
     }
+    body.dark .login-title { color: var(--texto-blanco); }
+    body.dark .form-control {
+      background: rgba(255,255,255,0.1);
+      color: white;
+      border: 1px solid rgba(5,190,233,0.4);
+    }
+    body.dark .form-control:focus { box-shadow: 0 0 10px rgba(5,190,233,0.4); }
+    body.dark .btn-login { box-shadow: 0 5px 15px rgba(5,190,233,0.4); }
   </style>
 </head>
 
 <body>
+  <canvas id="particles"></canvas>
 
   <div class="login-container">
     <img src="{{ asset('img/logo.png') }}" alt="Logo OME" class="login-logo">
-
     <h3 class="login-title">Iniciar Sesión</h3>
 
     @if(session('error'))
       <div class="alert alert-danger py-2">{{ session('error') }}</div>
     @endif
 
-    <form action="{{ route('login.post') }}" method="POST" novalidate>
+    <form id="loginForm" action="{{ route('login.post') }}" method="POST" novalidate>
       @csrf
 
       <div class="input-group">
@@ -195,10 +176,13 @@
         <input 
           type="email"
           name="email"
+          id="email"
           class="form-control @error('email') is-invalid @enderror"
           placeholder="Correo electrónico"
           value="{{ old('email') }}"
-          required autofocus>
+          required
+          pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$"
+          title="Introduce un correo válido (ejemplo@dominio.com)">
         @error('email')
           <span class="text-danger">{{ $message }}</span>
         @enderror
@@ -212,7 +196,10 @@
           name="password"
           class="form-control @error('password') is-invalid @enderror"
           placeholder="Contraseña"
-          required>
+          minlength="6"
+          maxlength="50"
+          required
+          title="La contraseña debe tener al menos 6 caracteres.">
         <i class="fa-solid fa-eye toggle-password" id="togglePassword"></i>
         @error('password')
           <span class="text-danger">{{ $message }}</span>
@@ -225,21 +212,93 @@
     </form>
 
     <div class="login-footer">
-      <p>© {{ date('Y') }} <b>OME</b> – Sistema de Almacén</p>
+      <p>Sistema de Almacén OME</p>
     </div>
   </div>
 
-  <!-- JS -->
+  <!-- 🌌 VALIDACIONES Y EFECTOS -->
   <script>
-    // Mostrar / ocultar contraseña
-    document.getElementById('togglePassword').addEventListener('click', function () {
+    // === Fondo animado ===
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resize(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resize); resize();
+
+    for(let i=0;i<80;i++){
+      particles.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        r: Math.random()*2+1,
+        dx: (Math.random()-0.5)*0.6,
+        dy: (Math.random()-0.5)*0.6
+      });
+    }
+
+    function animate(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      particles.forEach(p=>{
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle='rgba(5,190,233,0.6)';
+        ctx.fill();
+        p.x+=p.dx; p.y+=p.dy;
+        if(p.x<0||p.x>canvas.width)p.dx*=-1;
+        if(p.y<0||p.y>canvas.height)p.dy*=-1;
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // === Mostrar / ocultar contraseña ===
+    document.getElementById('togglePassword').addEventListener('click', function() {
       const password = document.getElementById('password');
       const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
       password.setAttribute('type', type);
       this.classList.toggle('fa-eye');
       this.classList.toggle('fa-eye-slash');
     });
-  </script>
 
+    // === Validación con SweetAlert antes de enviar ===
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      const email = document.getElementById('email');
+      const password = document.getElementById('password');
+
+      if (!email.value.trim() || !password.value.trim()) {
+        e.preventDefault();
+        Swal.fire({
+          icon: 'warning',
+          title: 'Campos vacíos',
+          text: 'Por favor completa todos los campos.',
+          confirmButtonColor: '#05BEE9'
+        });
+        return;
+      }
+
+      if (!email.checkValidity()) {
+        e.preventDefault();
+        Swal.fire({
+          icon: 'error',
+          title: 'Correo inválido',
+          text: 'Introduce un correo electrónico válido.',
+          confirmButtonColor: '#05BEE9'
+        });
+        email.focus();
+        return;
+      }
+
+      if (password.value.length < 6) {
+        e.preventDefault();
+        Swal.fire({
+          icon: 'error',
+          title: 'Contraseña muy corta',
+          text: 'Debe contener al menos 6 caracteres.',
+          confirmButtonColor: '#05BEE9'
+        });
+        password.focus();
+        return;
+      }
+    });
+  </script>
 </body>
 </html>

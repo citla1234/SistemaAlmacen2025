@@ -6,7 +6,7 @@
   <title>Dashboard - OME</title>
 
   <!-- Bootstrap, FontAwesome y SweetAlert -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
@@ -14,260 +14,187 @@
     :root {
       --primario: #05BEE9;
       --secundario: #073673;
-      --verde: #14b8a6;
-      --oscuro-fondo: linear-gradient(135deg, #0a1a33, #000814);
-      --oscuro-card: rgba(18, 26, 47, 0.95);
-      --texto-blanco: #ffffff;
-      --trans: all 0.4s ease;
+      --oscuro-bg: linear-gradient(135deg, #06152b, #0b1d3b 65%, #041021);
+      --oscuro-card: rgba(15,26,49,0.9);
+      --texto-blanco: #eaf3ff;
+      --trans: all 0.35s ease;
     }
+
+    /* 🎇 Fondo animado */
+    canvas#particles {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+      background: linear-gradient(135deg, #f4f9ff, #d7ecf9);
+      transition: var(--trans);
+    }
+    body.dark canvas#particles { background: var(--oscuro-bg); }
 
     body {
-      background: linear-gradient(135deg, #f3f6fa, #eaf4fb);
       font-family: 'Segoe UI', sans-serif;
       color: var(--secundario);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      background: linear-gradient(135deg, #f3f6fa, #eaf4fb);
       transition: var(--trans);
+      min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    /* NAVBAR */
+    /* === NAVBAR === */
     .navbar-custom {
-      background: #ffffff;
-      border-bottom: 4px solid var(--primario);
-      padding: 0.8rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem; background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 3px solid var(--primario);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+      height: 95px;
     }
 
-    .navbar-brand {
-      font-size: 1.6rem;
-      font-weight: bold;
-      color: var(--secundario);
-      display: flex;
-      align-items: center;
+    .navbar-left {
+      display: flex; align-items: center; gap: 0.8rem;
     }
-
-    .navbar-brand img { height: 50px; margin-right: 10px; }
+    .navbar-left img { height: 70px; }
+    .navbar-left span { font-weight: 800; font-size: 1.4rem; color: var(--secundario); }
 
     .navbar-menu {
-      display: flex;
-      justify-content: center;
-      flex-grow: 1;
-      gap: 1.8rem;
+      display: flex; gap: 2rem; flex: 1; justify-content: center; align-items: center;
     }
-
     .navbar-menu a {
-      text-decoration: none;
-      color: var(--secundario);
-      font-weight: 600;
-      transition: var(--trans);
+      text-decoration: none; font-weight: 600; color: var(--secundario);
+      display: flex; align-items: center; gap: 0.4rem; transition: var(--trans);
+      font-size: 1.1rem;
     }
-
-    .navbar-menu a:hover { color: var(--primario); transform: translateY(-2px); }
+    .navbar-menu a i { font-size: 1.3rem; }
+    .navbar-menu a:hover, .navbar-menu a.active { color: var(--primario); transform: translateY(-2px); }
 
     .navbar-right {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      position: relative;
+      display: flex; align-items: center; gap: 1rem;
     }
 
-    /* SWITCH MODO OSCURO */
+    /* 🌙 Engrane modo oscuro */
     .mode-switch {
-      position: relative;
-      width: 55px;
-      height: 28px;
-      background-color: #ccc;
-      border-radius: 50px;
-      cursor: pointer;
+      position: relative; width: 50px; height: 26px;
+      background: #ccc; border-radius: 50px; cursor: pointer;
       transition: var(--trans);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 6px;
     }
-
-    .mode-switch i { font-size: 14px; color: #fff; transition: var(--trans); }
-    .mode-switch .circle {
-      position: absolute;
-      top: 2px; left: 2px;
-      width: 24px; height: 24px;
-      background: white;
-      border-radius: 50%;
+    .mode-switch i {
+      color: white; font-size: 14px; position: absolute;
+      left: 50%; top: 50%; transform: translate(-50%, -50%);
       transition: var(--trans);
+    }
+    .mode-switch .circle {
+      position: absolute; top: 2px; left: 2px;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: white; transition: var(--trans);
     }
     .mode-switch.active { background: var(--primario); }
-    .mode-switch.active .circle { transform: translateX(27px); }
+    .mode-switch.active .circle { transform: translateX(24px); }
 
-    /* PERFIL */
-    .dropdown-toggle {
-      background: var(--primario);
-      color: #fff;
-      border: none;
-      border-radius: 50px;
-      padding: 8px 16px;
-      font-weight: 600;
-      transition: var(--trans);
+    /* Perfil */
+    .btn-user {
+      background: var(--primario); color: #fff; border: none;
+      border-radius: 50px; padding: 9px 20px; font-weight: 600;
+      transition: var(--trans); font-size: 1rem;
+    }
+    .btn-user:hover { background: var(--secundario); }
+
+    /* Responsive */
+    .menu-toggle {
+      display: none; font-size: 1.9rem; background: none; border: none; color: var(--secundario);
+    }
+    @media (max-width: 992px) {
+      .navbar-menu {
+        position: fixed; top: 95px; right: -100%; flex-direction: column;
+        background: rgba(255,255,255,0.97); width: 240px; height: calc(100vh - 95px);
+        border-left: 3px solid var(--primario); padding: 1.5rem; box-shadow: -3px 0 10px rgba(0,0,0,0.1);
+        transition: right 0.4s ease;
+      }
+      .navbar-menu.show { right: 0; }
+      .menu-toggle { display: block; }
     }
 
-    .dropdown-toggle:hover {
-      background: var(--secundario);
-      color: #fff;
-    }
-
-    .dropdown-menu {
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      overflow: hidden;
-    }
-
-    .dropdown-item:hover {
-      background: var(--primario);
-      color: #fff;
-    }
-
-    /* HEADER */
+    /* === DASHBOARD === */
     .dashboard-header {
       text-align: center;
-      margin: 60px 0 40px;
+      margin-top: 140px;
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 2;
     }
+    .dashboard-header h2 { font-weight: 800; }
+    .dashboard-header p { color: #64748b; }
 
-    .dashboard-header h2 {
-      color: var(--secundario);
-      font-weight: 800;
-      transition: var(--trans);
-    }
-
-    .dashboard-header p {
-      color: #64748b;
-      font-size: 1rem;
-      transition: var(--trans);
-    }
-
-    /* TARJETAS PROFESIONALES */
     .card-kpi {
-      border: none;
-      border-radius: 20px;
-      background: linear-gradient(180deg, #ffffff 0%, #f9fcff 100%);
+      border: none; border-radius: 20px;
+      background: white;
       padding: 2rem 1.5rem;
       text-align: center;
       box-shadow: 0 8px 24px rgba(7, 54, 115, 0.1);
       transition: var(--trans);
-      position: relative;
-      overflow: hidden;
-      color: var(--secundario);
     }
+    .card-kpi:hover { transform: translateY(-8px); }
 
-    .card-kpi::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 5px;
-      background: linear-gradient(90deg, var(--primario), var(--verde));
-      border-radius: 20px 20px 0 0;
-    }
-
-    .card-kpi:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 14px 30px rgba(7, 54, 115, 0.2);
-    }
-
-    .card-kpi .icon {
+    .icon {
       width: 90px; height: 90px;
       margin: 0 auto 1rem;
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--primario);
-      color: #fff;
-      font-size: 2.4rem;
-      box-shadow: 0 8px 20px rgba(5, 190, 233, 0.25);
-      transition: var(--trans);
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 2.4rem;
+      box-shadow: 0 8px 20px rgba(5,190,233,0.25);
     }
+    .bg-entradas { background: linear-gradient(145deg,#22c55e,#86efac); }
+    .bg-salidas { background: linear-gradient(145deg,#ef4444,#fca5a5); }
+    .bg-inventario { background: linear-gradient(145deg,#0284c7,#7dd3fc); }
+    .bg-caducidad { background: linear-gradient(145deg,#facc15,#fde68a); }
 
-    .card-kpi:hover .icon { transform: scale(1.1) rotate(5deg); }
-
-    .card-kpi h6 {
-      text-transform: uppercase;
-      font-weight: 700;
-      letter-spacing: .5px;
-      color: #64748b;
-      margin-bottom: 0.6rem;
-      transition: var(--trans);
-    }
-
-    .card-kpi h3 {
-      font-weight: 800;
-      font-size: 2.4rem;
-      margin: 0;
-      transition: var(--trans);
-    }
-
-    .card-kpi::after {
-      content: "";
-      position: absolute;
-      bottom: -60px; right: -60px;
-      width: 140px; height: 140px;
-      background: radial-gradient(circle, rgba(5,190,233,0.2) 0%, transparent 70%);
-      border-radius: 50%;
-      transition: all .4s ease;
-    }
-
-    .card-kpi:hover::after {
-      transform: scale(1.2);
-      opacity: .9;
-    }
-
-    /* COLORES DE ICONOS */
-    .bg-entradas {background: linear-gradient(145deg,#22c55e,#86efac);}
-    .bg-salidas {background: linear-gradient(145deg,#ef4444,#fca5a5);}
-    .bg-inventario {background: linear-gradient(145deg,#0284c7,#7dd3fc);}
-    .bg-caducidad {background: linear-gradient(145deg,#facc15,#fde68a);}
-
-    /* ===== MODO OSCURO ===== */
-    body.dark { background: var(--oscuro-fondo); color: var(--texto-blanco); }
-    body.dark .navbar-custom { background: rgba(18,26,47,0.95); border-bottom-color: var(--primario); }
-    body.dark .navbar-menu a,
-    body.dark .navbar-brand,
-    body.dark .dashboard-header h2,
-    body.dark .dashboard-header p { color: var(--texto-blanco); }
-
-    body.dark .card-kpi {
-      background: var(--oscuro-card);
-      box-shadow: 0 8px 20px rgba(5,190,233,0.15);
+    /* === DARK MODE === */
+    body.dark {
+      background: var(--oscuro-bg);
       color: var(--texto-blanco);
     }
-    body.dark .card-kpi h6, 
-    body.dark .card-kpi h3 { color: var(--texto-blanco); }
-    body.dark .dropdown-menu { background: #1e293b; color: var(--texto-blanco); }
-    body.dark .dropdown-item:hover { background: var(--primario); color: #fff; }
+    body.dark .navbar-custom {
+      background: rgba(15,26,49,0.9);
+      border-bottom: 3px solid var(--primario);
+    }
+    body.dark .navbar-left span,
+    body.dark .navbar-menu a,
+    body.dark .dashboard-header h2,
+    body.dark .dashboard-header p {
+      color: var(--texto-blanco);
+    }
+    body.dark .card-kpi {
+      background: var(--oscuro-card);
+      color: var(--texto-blanco);
+      box-shadow: 0 8px 20px rgba(5,190,233,0.15);
+    }
   </style>
 </head>
 
 <body>
-  <!-- ✅ NAVBAR -->
+  <canvas id="particles"></canvas>
+
+  <!-- ✅ NAVBAR UNIFICADO -->
   <nav class="navbar-custom">
-    <div class="navbar-brand">
+    <div class="navbar-left">
       <img src="{{ asset('img/logo.png') }}" alt="Logo OME">
-      OME
+      <span>OME</span>
     </div>
 
-    <div class="navbar-menu">
-      <a href="{{ route('dashboard') }}"><i class="fa-solid fa-house"></i> Inicio</a>
+    <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+
+    <div class="navbar-menu" id="navbarMenu">
+      <a href="{{ route('dashboard') }}" class="active"><i class="fa-solid fa-house"></i> Inicio</a>
       <a href="{{ route('entradas.escaneo') }}"><i class="fa-solid fa-barcode"></i> Entradas</a>
       <a href="{{ route('salidas.escaneo') }}"><i class="fa-solid fa-truck-arrow-right"></i> Salidas</a>
-      <a href="{{ route('kardex.index') }}"><i class="fa-solid fa-file-lines"></i> Kardex</a>
+      <a href="{{ route('kardex.index') }}"><i class="fa-solid fa-file-lines"></i> Inventario</a>
       <a href="{{ route('catalogo.index') }}"><i class="fa-solid fa-list"></i> Catálogos</a>
-      <a href="{{ route('generador.index') }}"><i class="fa-solid fa-barcode"></i> Generador</a>
+      <a href="{{ route('generador.index') }}"><i class="fa-solid fa-qrcode"></i> Generador</a>
     </div>
 
     <div class="navbar-right">
       <div class="dropdown">
-        <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+        <button class="btn-user dropdown-toggle" type="button" data-bs-toggle="dropdown">
           <i class="fa-solid fa-user-circle me-1"></i> {{ Auth::user()->name ?? 'Usuario' }}
         </button>
         <ul class="dropdown-menu dropdown-menu-end">
@@ -281,21 +208,19 @@
         </ul>
       </div>
 
-      <div class="mode-switch" id="darkModeToggle">
-        <i class="fa-solid fa-moon"></i>
-        <i class="fa-solid fa-sun"></i>
+      <div class="mode-switch" id="darkModeToggle" title="Cambiar modo">
+        <i class="fa-solid fa-gear"></i>
         <div class="circle"></div>
       </div>
     </div>
   </nav>
 
-  <!-- ✅ HEADER -->
+  <!-- ✅ CONTENIDO -->
   <div class="dashboard-header">
     <h2>MONITOREO DE INSUMO DEL ALMACÉN OME</h2>
     <p>Resumen general de actividad y existencias</p>
   </div>
 
-  <!-- ✅ TARJETAS -->
   <div class="container pb-5">
     <div class="row g-4 justify-content-center">
       <div class="col-12 col-md-6 col-lg-3">
@@ -329,20 +254,49 @@
     </div>
   </div>
 
+  <!-- ✅ SCRIPT -->
   <script>
-    // 🌙 Modo oscuro persistente
-    const darkModeToggle = document.getElementById('darkModeToggle');
+    // 🌙 MODO OSCURO
+    const toggle = document.getElementById('darkModeToggle');
     if (localStorage.getItem('theme') === 'dark') {
       document.body.classList.add('dark');
-      darkModeToggle.classList.add('active');
+      toggle.classList.add('active');
     }
-    darkModeToggle.addEventListener('click', () => {
+    toggle.addEventListener('click', () => {
       document.body.classList.toggle('dark');
-      darkModeToggle.classList.toggle('active');
+      toggle.classList.toggle('active');
       localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
     });
+
+    // 🧭 MENÚ RESPONSIVE
+    const menuToggle = document.getElementById('menuToggle');
+    const navbarMenu = document.getElementById('navbarMenu');
+    menuToggle.addEventListener('click', () => {
+      navbarMenu.classList.toggle('show');
+    });
+
+    // 🌌 Fondo animado
+    const canvas=document.getElementById('particles');
+    const ctx=canvas.getContext('2d');
+    let particles=[];
+    function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+    window.addEventListener('resize',resize);resize();
+    for(let i=0;i<80;i++){particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2+1,dx:(Math.random()-0.5)*0.6,dy:(Math.random()-0.5)*0.6});}
+    function animate(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      particles.forEach(p=>{
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle='rgba(5,190,233,0.6)';
+        ctx.fill();
+        p.x+=p.dx;p.y+=p.dy;
+        if(p.x<0||p.x>canvas.width)p.dx*=-1;
+        if(p.y<0||p.y>canvas.height)p.dy*=-1;
+      });
+      requestAnimationFrame(animate);
+    }animate();
   </script>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
